@@ -913,7 +913,7 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .sw-scrub .sw-btn--light:hover,.sw-scrub .sw-btn--light:focus{background:#eef2f4;color:var(--sw-navy)}
 .sw-scrub__scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none}
 .sw-scrub__mouse{position:relative;width:26px;height:42px;border:2px solid rgba(255,255,255,.9);border-radius:14px}
-.sw-scrub__mouse span{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sw-mouse 1.6s ease-in-out infinite}
+.sw-scrub__mouse span{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sw-mouse 2.4s ease-in-out infinite}
 @keyframes sw-mouse{0%{transform:translateY(16px);opacity:.25}25%{opacity:1}75%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:.25}}
 .sw-scrub__scroll-label{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 @media (max-width:640px){
@@ -967,9 +967,13 @@ html.sw-menu-open .fusion-tb-header .fusion-builder-row-2{--awb-background-color
 html.sw-menu-open .fusion-tb-header{background:transparent!important;box-shadow:none!important}
 html.sw-menu-open .fusion-tb-header .fusion-imageframe img{filter:brightness(0) invert(1)}
 html.sw-menu-open .fusion-tb-header .awb-menu__m-toggle{background:transparent!important;color:#fff!important}
-.awb-menu.collapse-enabled .awb-menu__m-collapse-icon-close{position:relative;width:.75em;height:.75em}
+.awb-menu.collapse-enabled .awb-menu__m-collapse-icon-close{position:absolute;left:0;top:0;width:1em;height:1em}
 .awb-menu.collapse-enabled .awb-menu__m-collapse-icon-close:before,.awb-menu.collapse-enabled .awb-menu__m-collapse-icon-close:after{content:""!important;position:absolute;left:50%;top:50%;width:.8em;height:3px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 .awb-menu.collapse-enabled .awb-menu__m-collapse-icon-close:after{transform:translate(-50%,-50%) rotate(-45deg)}
 .awb-menu.collapse-enabled.mobile-size-full-absolute .awb-menu__main-ul{flex-wrap:nowrap!important}
 .awb-menu.collapse-enabled .awb-menu__main-ul>li{flex-shrink:0}
 html.sw-menu-open .awb-menu .fusion-button{background:#fff!important;color:#273a44!important;border-color:#fff!important}
+/* hamburger: no spin, just a soft crossfade between the bars and the X; no tap/hover box behind it */
+.awb-menu__m-collapse-icon-close,.awb-menu__m-collapse-icon-open,.awb-menu.expanded .awb-menu__m-collapse-icon-close,.awb-menu.expanded .awb-menu__m-collapse-icon-open{transform:none!important;transition:opacity .3s ease!important}
+.awb-menu.collapse-enabled .awb-menu__m-toggle,.awb-menu.collapse-enabled .awb-menu__m-toggle:hover,.awb-menu.collapse-enabled .awb-menu__m-toggle:focus,.awb-menu.collapse-enabled .awb-menu__m-toggle:active{background:transparent!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+.awb-menu.collapse-enabled .awb-menu__m-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
