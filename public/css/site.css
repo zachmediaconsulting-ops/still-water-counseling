@@ -866,3 +866,14 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .emdr-video__cta{margin:22px 0 0!important}
 .ref .emdr-video__media .video{margin:0}
 @media (max-width:900px){.ref .emdr-video__inner{grid-template-columns:1fr}}
+/* Footer full width like the header; Siloam credit centered and larger (client request) */
+.sw-footer .sw-wrap{max-width:none}
+@media (min-width:800px){.sw-footer .sw-wrap{padding-left:30px;padding-right:30px}}
+.sw-footer__credit{margin:6px 0 0;text-align:center}
+.sw-footer__credit a{display:inline-block;line-height:0}
+.sw-footer__credit img{width:260px;max-width:70vw;height:auto}
+/* everything below the footer divider centered (client request) */
+.sw-footer__bottom{justify-items:center;text-align:center}
+.sw-footer__legal{justify-content:center}
+.sw-footer__gfe summary{margin:0 auto}
+.sw-footer__gfe p{margin-left:auto;margin-right:auto}
