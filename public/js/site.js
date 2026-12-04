@@ -205,7 +205,8 @@
   var set = window.innerWidth / window.innerHeight < 1 ? 'm' : 'd';
   var frames = new Array(N), shown = -1, want = 0, queued = false;
   var panels = [].slice.call(hero.querySelectorAll('.sw-scrub__panel')).map(function (el) {
-    return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')) };
+    return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')),
+             f: parseFloat(el.getAttribute('data-fade')) || FADE };
   });
   var bar = hero.querySelector('.sw-scrub__progress span');
   var header = document.querySelector('.fusion-tb-header'), solid = null;
@@ -246,7 +247,7 @@
     want = Math.min(N - 1, t < CUT ? Math.round(t * 30) : NCUT + Math.round((t - CUT) * 15));
     if (want !== shown) { draw(want); shown = want; }
     panels.forEach(function (o) {
-      var op = t < o.a - FADE || t > o.b + FADE ? 0 : t < o.a ? (t - o.a + FADE) / FADE : t > o.b ? (o.b + FADE - t) / FADE : 1;
+      var F = o.f, op = t < o.a - F || t > o.b + F ? 0 : t < o.a ? (t - o.a + F) / F : t > o.b ? (o.b + F - t) / F : 1;
       if (o.a === 0 && t <= o.b) op = 1;
       o.el.style.opacity = op;
       o.el.style.visibility = op > 0.02 ? 'visible' : 'hidden';
