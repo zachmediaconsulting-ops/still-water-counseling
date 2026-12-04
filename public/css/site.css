@@ -877,3 +877,8 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .sw-footer__legal{justify-content:center}
 .sw-footer__gfe summary{margin:0 auto}
 .sw-footer__gfe p{margin-left:auto;margin-right:auto}
+/* Good Faith Estimate under the footer brand text (client request) */
+.sw-footer__brand .sw-footer__gfe{margin-top:18px}
+.sw-footer__brand .sw-footer__gfe summary{margin:0}
+.sw-footer__brand .sw-footer__gfe p{margin:10px 0 0;max-width:34ch}
+.sw-footer__brand .sw-footer__gfe{max-width:34ch;font-size:15px}.sw-footer__brand .sw-footer__gfe p{max-width:none}
