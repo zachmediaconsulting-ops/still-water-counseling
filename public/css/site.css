@@ -755,3 +755,7 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 #counselors,#about-still-water{scroll-margin-top:16px}
 @media (max-width:640px){.ref .team-quick__list{gap:14px 14px}.ref .team-quick__item{width:78px;font-size:.78rem}.ref .team-quick__item img{width:60px;height:60px}}
 .ref .page-hero--plain .btn--primary{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+/* About Us: centered intro on grey, then the approach section */
+.ref .about-intro{background:#f8f8f8;padding-block:clamp(48px,6vw,80px)}
+.ref .about-intro__text{max-width:860px;margin:0 auto;text-align:center;font-size:var(--step-1);line-height:1.7;color:var(--navy)}
+.ref #about-still-water .about-story__approach{border-top:0;padding-top:0}
