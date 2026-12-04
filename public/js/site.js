@@ -184,3 +184,89 @@
     }
   }
 })();
+
+/* ---------- Home hero: scrub the cover video (image sequence) with scroll; text keyed to video time ---------- */
+(function () {
+  'use strict';
+  var hero = document.getElementById('sw-hero');
+  if (!hero || !window.requestAnimationFrame) return;
+  var stage = hero.querySelector('.sw-scrub__stage'), canvas = hero.querySelector('canvas');
+  var ctx = canvas.getContext && canvas.getContext('2d');
+  if (!ctx) return;
+  var N = parseInt(hero.getAttribute('data-frames'), 10), DUR = parseFloat(hero.getAttribute('data-duration'));
+  var END = 0.86;   /* the video finishes at 86% of the scroll; the rest holds the last frame for the buttons */
+  var FADE = 0.3;   /* seconds of video over which each line fades */
+  var set = window.innerWidth / window.innerHeight < 1 ? 'm' : 'd';
+  var frames = new Array(N), shown = -1, want = 0, queued = false;
+  var panels = [].slice.call(hero.querySelectorAll('.sw-scrub__panel')).map(function (el) {
+    return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')) };
+  });
+  hero.classList.add('sw-scrub--live');
+
+  function src(i) { return '/images/hero/' + set + '/' + ('00' + (i + 1)).slice(-3) + '.webp'; }
+  function size() {
+    var r = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(stage.clientWidth * r);
+    canvas.height = Math.round(stage.clientHeight * r);
+    shown = -1;
+  }
+  function draw(i) {
+    var j, d, img = null;
+    for (d = 0; d < N && !img; d++) {   /* nearest frame that has loaded */
+      j = i - d; if (j >= 0 && frames[j] && frames[j].ok) { img = frames[j]; break; }
+      j = i + d; if (j < N && frames[j] && frames[j].ok) img = frames[j];
+    }
+    if (!img) return;
+    var cw = canvas.width, ch = canvas.height, s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    var w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+  function update() {
+    queued = false;
+    var total = hero.offsetHeight - stage.offsetHeight;
+    var p = total > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total)) : 0;
+    var t = Math.min(1, p / END) * DUR;
+    want = Math.round(t / DUR * (N - 1));
+    if (want !== shown) { draw(want); shown = want; }
+    panels.forEach(function (o) {
+      var op = t < o.a - FADE || t > o.b + FADE ? 0 : t < o.a ? (t - o.a + FADE) / FADE : t > o.b ? (o.b + FADE - t) / FADE : 1;
+      if (o.a === 0 && t <= o.b) op = 1;
+      o.el.style.opacity = op;
+      o.el.style.visibility = op > 0.02 ? 'visible' : 'hidden';
+      o.el.style.transform = 'translateY(' + ((1 - op) * (t < o.a ? 24 : -24)).toFixed(1) + 'px)';
+      o.el.classList.toggle('is-on', op > 0.5);
+    });
+  }
+  function tick() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+  /* load coarse-to-fine so scrubbing works early, then fill in every frame */
+  var order = [], seen = {}, step, k;
+  for (step = 32; step >= 1; step = step / 2) for (k = 0; k < N; k += step) if (!seen[k]) { seen[k] = 1; order.push(k); }
+  if (!seen[N - 1]) order.splice(1, 0, N - 1);
+  var next = 0;
+  function load() {
+    if (next >= order.length) return;
+    var i = order[next++], img = new Image();
+    img.decoding = 'async';
+    img.onload = function () { img.ok = true; if (Math.abs(i - want) <= Math.abs(shown - want) || shown < 0) shown = -1; tick(); load(); };
+    img.onerror = load;
+    img.src = src(i);
+    frames[i] = img;
+  }
+  size();
+  for (k = 0; k < 6; k++) load();
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', function () { size(); tick(); });
+  update();
+
+  /* "Learn more" / scroll cue / "Start your journey": smooth scroll to their section */
+  hero.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+})();
