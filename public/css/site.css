@@ -845,3 +845,6 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .book3d{transform:rotateY(-20deg) rotateX(1deg)}
 .ref .book3d::after{top:.8%;bottom:.8%;right:-20px;width:20px;transform-origin:left;transform:rotateY(64deg);
   background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 35%),repeating-linear-gradient(0deg,#f3efe6 0 1px,#dcd6c9 1px 2px);border-radius:0 2px 2px 0}
+.ref .figure-pair figure > a{display:block;border-radius:12px;overflow:hidden}
+.ref .figure-pair figure > a img{display:block;width:100%;height:auto}
+.ref .figure-pair figure{align-content:start}
