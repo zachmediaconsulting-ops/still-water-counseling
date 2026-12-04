@@ -891,3 +891,5 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .post-content .sw-intro h1.sw-intro__h1{margin:-8px 0 24px!important;padding:0!important;font-family:"Trebuchet MS",Helvetica,sans-serif!important;font-size:19px!important;--fontsize:19!important;line-height:1.4!important;font-weight:700!important;letter-spacing:.01em!important;color:#4f7286!important;text-transform:none!important;text-align:left!important}
 @media (max-width:640px){.post-content .sw-intro h1.sw-intro__h1{font-size:17px!important;--fontsize:17!important}}
 .post-content #sw-intro-title{font-size:clamp(42px,5.6vw,72px);line-height:1.05;margin-bottom:22px}
+.post-content #sw-intro-title{font-size:clamp(37px,4.9vw,62px)}
+.post-content .sw-intro h1.sw-intro__h1{color:#8a6d23!important}
