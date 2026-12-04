@@ -855,3 +855,4 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .page-hero--navy .crumbs,.ref .page-hero--navy .crumbs a{color:#dbe4ea!important}
 .ref .page-hero--navy .crumbs [aria-current]{color:#fff!important}
 .ref .page-hero--navy .page-hero__inner{padding-top:clamp(52px,6.5vw,92px)!important;padding-bottom:clamp(52px,6.5vw,92px)!important}
+@media (max-width:960px){.ref .aside--desktop-only{display:none!important}}
