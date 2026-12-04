@@ -740,3 +740,4 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .about-story__value p{margin:0;line-height:1.7}
 .ref .about-story__cta{margin:clamp(32px,4vw,48px) 0 0}
 @media (max-width:860px){.ref .about-story__approach,.ref .about-story__values{grid-template-columns:1fr}}
+.ref .about-story__title{margin:0 0 18px}
