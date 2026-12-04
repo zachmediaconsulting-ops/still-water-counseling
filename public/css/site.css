@@ -959,7 +959,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-2{paddin
 .awb-menu.collapse-enabled .awb-menu__sub-a{font-size:18px!important}
 .awb-menu.collapse-enabled .awb-menu__li_button{margin-top:18px;display:flex;justify-content:center}
 .awb-menu.collapse-enabled .awb-menu__li_button>a{width:auto!important;min-width:220px}
-html.sw-menu-open{overflow:hidden}
 .awb-menu.collapse-enabled .awb-menu__main-background-default,.awb-menu.collapse-enabled .awb-menu__main-background-active{display:none}
 /* while the menu is open, the header sits on the navy panel: white logo, white close (X) */
 html.sw-menu-open .fusion-tb-header .fusion-builder-row-1{visibility:hidden}
@@ -977,3 +976,4 @@ html.sw-menu-open .awb-menu .fusion-button{background:#fff!important;color:#273a
 .awb-menu__m-collapse-icon-close,.awb-menu__m-collapse-icon-open,.awb-menu.expanded .awb-menu__m-collapse-icon-close,.awb-menu.expanded .awb-menu__m-collapse-icon-open{transform:none!important;transition:opacity .3s ease!important}
 .awb-menu.collapse-enabled .awb-menu__m-toggle,.awb-menu.collapse-enabled .awb-menu__m-toggle:hover,.awb-menu.collapse-enabled .awb-menu__m-toggle:focus,.awb-menu.collapse-enabled .awb-menu__m-toggle:active{background:transparent!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 .awb-menu.collapse-enabled .awb-menu__m-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.awb-menu.collapse-enabled.mobile-size-full-absolute .awb-menu__main-ul{overscroll-behavior:contain;touch-action:pan-y}
