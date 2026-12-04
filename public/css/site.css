@@ -759,3 +759,18 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .about-intro{background:#f8f8f8;padding-block:clamp(48px,6vw,80px)}
 .ref .about-intro__text{max-width:860px;margin:0 auto;text-align:center;font-size:var(--step-1);line-height:1.7;color:var(--navy)}
 .ref #about-still-water .about-story__approach{border-top:0;padding-top:0}
+
+/* Header "Learn More" button: fully rounded (all pages) */
+.main-menu-learn-more .fusion-button,.awb-menu__li_button .fusion-button{border-radius:999px!important}
+
+/* Home, phones: taller boat image, sentence in its own navy band, smaller H1 band */
+.post-content>.sw-mhero-text{margin-left:-20px;margin-right:-20px}
+.sw-mhero-text{background:var(--sw-navy,#273a44);color:#fff;padding:34px 0 36px}
+.sw-mhero-text p{margin:0;font-family:var(--body_typography-font-family),Arial,sans-serif;font-size:23px;line-height:1.5;color:#fff}
+@media (max-width:640px){
+  .fusion-fullwidth.sw-mhero{min-height:460px;padding:0!important;--awb-padding-top-small:0px;--awb-padding-bottom-small:0px;--awb-padding-left-small:0px;
+    background-position:62% 50%!important;--awb-background-position:62% 50%}
+  .fusion-fullwidth.sw-mhero>.fusion-builder-row{display:none}
+  .fusion-fullwidth.sw-h1band{padding-top:22px!important;padding-bottom:22px!important}
+  .sw-h1band h1{font-size:21px!important;line-height:1.35!important;--fontsize:21!important;margin:0!important}
+}
