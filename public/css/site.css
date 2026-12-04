@@ -811,3 +811,24 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .prose > :first-child{margin-top:0!important}
 .ref .callout > :first-child{margin-top:0!important}
 .ref .callout > :last-child{margin-bottom:0!important}
+
+/* Partners page: workbook feature with a 3D book mockup (client request) */
+.ref .book-feature{background:var(--amber);color:#fff;overflow:hidden}
+.ref .book-feature__inner{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.ref .book-feature__art{display:flex;justify-content:center;perspective:1400px;padding:12px 0 24px}
+.ref .book3d{position:relative;width:min(100%,250px);transform:rotateY(-22deg) rotateX(2deg);transform-style:preserve-3d;
+  box-shadow:28px 34px 44px -14px rgba(10,20,28,.55),6px 6px 14px rgba(10,20,28,.25);border-radius:2px 5px 5px 2px}
+.ref .book3d img{display:block;width:100%;height:auto;border-radius:2px 5px 5px 2px}
+.ref .book3d::before{content:"";position:absolute;inset:0;border-radius:2px 5px 5px 2px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.18) 2.2%,rgba(0,0,0,.12) 4%,rgba(255,255,255,0) 9%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12) 100%)}
+.ref .book3d::after{content:"";position:absolute;top:1.5%;bottom:1.5%;right:-16px;width:16px;transform-origin:left;transform:rotateY(80deg);
+  background:repeating-linear-gradient(0deg,#f4f1ea 0 2px,#ddd8cc 2px 3px);border-radius:0 2px 2px 0}
+.ref .book-feature__kicker{margin:0 0 8px!important;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#e3ecf1!important;font-weight:600}
+.ref .book-feature h2{margin:0 0 14px;color:#fff}
+.ref .book-feature p{margin:0 0 22px;color:#fff;line-height:1.7;max-width:640px}
+.ref .book-feature .btn--light{background:#fff!important;color:var(--navy)!important;border-color:#fff!important;text-decoration:none!important}
+.ref .book-feature__cta{margin:0!important}
+@media (max-width:760px){.ref .book-feature__inner{grid-template-columns:1fr}.ref .book3d{width:200px}}
+@media (min-width:761px){.ref .book-feature__art{justify-content:flex-start;padding-left:4px}.ref .book3d{width:min(100%,280px)}}
+@media (min-width:761px){.ref .book-feature__art{padding-left:0}.ref .book3d{margin-left:-17px}}
+@media (min-width:761px){.ref .book-feature__inner{grid-template-columns:minmax(0,290px) minmax(0,1fr)}}
