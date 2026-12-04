@@ -780,3 +780,10 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 /* Careers "Why Join" cards: flat, separated, light grey (client request) */
 .ref .values{gap:20px}
 .ref .values > div{background:#f8f8f8!important;box-shadow:none!important;border:0!important}
+
+/* About Us: faith statement band under the banner (client request) */
+.ref .about-intro--faith{background:var(--navy)}
+.ref .about-intro--faith .about-intro__inner{max-width:860px;margin:0 auto;text-align:center}
+.ref .about-intro--faith h2{margin:0 0 14px;color:#fff}
+.ref .about-intro--faith p{margin:0;color:#fff;font-size:var(--step-1);line-height:1.7}
+.ref .about-story__values{grid-template-columns:1fr}
