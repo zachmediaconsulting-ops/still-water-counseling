@@ -140,7 +140,7 @@
   /* ---------- Internal pages (reference layouts): counselor bio pop-ups + scroll entrances ---------- */
   var refMain = document.querySelector('main.ref');
   if (refMain) {
-    refMain.querySelectorAll('[data-bio]').forEach(function (btn) {
+    refMain.querySelectorAll('[data-bio]').forEach(function (btn) {  /* cards and the quick strip */
       var dlg = document.getElementById(btn.getAttribute('data-bio'));
       if (!dlg || typeof dlg.showModal !== 'function') return;
       btn.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });

@@ -16,8 +16,8 @@
 /wp-login.php  /  301
 /wp-content/uploads/*  /  301
 # Merged: the old About page now lives as a section on the About Us (counselors) page
-/about-still-water-professional-counseling/  /midland-mi-professional-counselors/#about-still-water  301
-/about-still-water-professional-counseling  /midland-mi-professional-counselors/#about-still-water  301
+/about-still-water-professional-counseling/  /midland-mi-professional-counselors/  301
+/about-still-water-professional-counseling  /midland-mi-professional-counselors/  301
 # Discontinued: TTRPG / Geek Groups page
 /therapeutic-tabletop-role-playing-game-ttrpg/  /sexual-addiction-group-therapy-midland-mi-48640/  301
 /therapeutic-tabletop-role-playing-game-ttrpg  /sexual-addiction-group-therapy-midland-mi-48640/  301

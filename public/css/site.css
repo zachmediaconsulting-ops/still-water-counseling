@@ -741,3 +741,17 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .about-story__cta{margin:clamp(32px,4vw,48px) 0 0}
 @media (max-width:860px){.ref .about-story__approach,.ref .about-story__values{grid-template-columns:1fr}}
 .ref .about-story__title{margin:0 0 18px}
+/* About Us page restructure: hero buttons, quick counselor strip, grid heading */
+.ref .about-hero__btns{justify-content:center;margin-top:22px}
+.ref .page-hero--plain .btn--ghost{color:var(--navy);border-color:var(--navy)}
+.ref .team-quick{background:#f8f8f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.ref .team-quick__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
+.ref .team-quick__list li{margin:0}
+.ref .team-quick__item{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;text-align:center;text-decoration:none;color:var(--navy);font-size:.86rem;font-weight:600;line-height:1.25}
+.ref .team-quick__item img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #fff;box-shadow:0 2px 10px rgba(22,38,51,.18);transition:transform .2s ease}
+.ref .team-quick__item:hover img,.ref .team-quick__item:focus-visible img{transform:translateY(-3px)}
+.ref .team-head{margin-bottom:28px}
+.ref .team-head h2{margin:0 0 8px}
+#counselors,#about-still-water{scroll-margin-top:16px}
+@media (max-width:640px){.ref .team-quick__list{gap:14px 14px}.ref .team-quick__item{width:78px;font-size:.78rem}.ref .team-quick__item img{width:60px;height:60px}}
+.ref .page-hero--plain .btn--primary{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
