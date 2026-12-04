@@ -808,3 +808,4 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 
 /* Sidebar services list: hidden once the sidebar stacks under the content (client request) */
 @media (max-width:960px){.ref .aside__card--services{display:none!important}}
+.ref .prose > :first-child{margin-top:0!important}
