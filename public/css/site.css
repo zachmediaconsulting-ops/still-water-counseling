@@ -848,3 +848,10 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .figure-pair figure > a{display:block;border-radius:12px;overflow:hidden}
 .ref .figure-pair figure > a img{display:block;width:100%;height:auto}
 .ref .figure-pair figure{align-content:start}
+/* LPC Supervision: plain hero on our dark blue (client request) */
+.ref .page-hero--navy{background:var(--navy)!important;color:#fff}
+.ref .page-hero--navy h1{color:#fff!important}
+.ref .page-hero--navy .page-hero__inner > p{color:#dbe4ea!important}
+.ref .page-hero--navy .crumbs,.ref .page-hero--navy .crumbs a{color:#dbe4ea!important}
+.ref .page-hero--navy .crumbs [aria-current]{color:#fff!important}
+.ref .page-hero--navy .page-hero__inner{padding-top:clamp(52px,6.5vw,92px)!important;padding-bottom:clamp(52px,6.5vw,92px)!important}
