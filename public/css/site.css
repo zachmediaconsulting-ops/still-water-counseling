@@ -723,3 +723,5 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .ref .why:not(:has(.why__media)) .why__text{max-width:760px}
 .ref .intro:not(:has(.intro__photo)){grid-template-columns:1fr}
 .ref .intro:not(:has(.intro__photo))>.prose{max-width:760px}
+.ref .page-hero .crumbs [aria-current="page"]{color:#fff;font-weight:600}
+.ref .page-hero--plain .crumbs [aria-current="page"]{color:var(--navy)}
