@@ -776,3 +776,7 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
   .sw-h1band .fusion-text{margin:0!important}
   .fusion-fullwidth.sw-h1band{padding-top:30px!important;padding-bottom:30px!important}
 }
+
+/* Careers "Why Join" cards: flat, separated, light grey (client request) */
+.ref .values{gap:20px}
+.ref .values > div{background:#f8f8f8!important;box-shadow:none!important;border:0!important}
