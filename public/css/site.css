@@ -887,3 +887,6 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .sw-footer__grid .sw-footer__crisis{margin:22px 0 0;font-size:14px;line-height:1.65;color:#c9d5dc;max-width:30ch}
 .sw-footer__grid .sw-footer__crisis{max-width:none}
 .sw-nowrap{white-space:nowrap}
+/* Home: SEO H1 tucked under the "Your Story Matters" display line, quieter (client request) */
+.post-content .sw-intro h1.sw-intro__h1{margin:-8px 0 24px!important;padding:0!important;font-family:"Trebuchet MS",Helvetica,sans-serif!important;font-size:19px!important;--fontsize:19!important;line-height:1.4!important;font-weight:700!important;letter-spacing:.01em!important;color:#4f7286!important;text-transform:none!important;text-align:left!important}
+@media (max-width:640px){.post-content .sw-intro h1.sw-intro__h1{font-size:17px!important;--fontsize:17!important}}
