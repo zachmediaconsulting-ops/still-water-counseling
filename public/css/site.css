@@ -882,3 +882,6 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .sw-footer__brand .sw-footer__gfe summary{margin:0}
 .sw-footer__brand .sw-footer__gfe p{margin:10px 0 0;max-width:34ch}
 .sw-footer__brand .sw-footer__gfe{max-width:34ch;font-size:15px}.sw-footer__brand .sw-footer__gfe p{max-width:none}
+/* No divider line; crisis note under the Sitemap column (client request) */
+.sw-footer__bottom{border-top:0!important;margin-top:40px;padding-top:0}
+.sw-footer__grid .sw-footer__crisis{margin:22px 0 0;font-size:14px;line-height:1.65;color:#c9d5dc;max-width:30ch}
