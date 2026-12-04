@@ -194,7 +194,9 @@
   var ctx = canvas.getContext && canvas.getContext('2d');
   if (!ctx) return;
   var N = parseInt(hero.getAttribute('data-frames'), 10), DUR = parseFloat(hero.getAttribute('data-duration'));
-  var END = 0.94;   /* the video finishes at 94% of the scroll; the rest holds the last frame */
+  var END = 0.95;   /* the video finishes at 95% of the scroll; the rest holds the last frame */
+  var CUT = parseFloat(hero.getAttribute('data-cut')), NCUT = Math.round(CUT * 30);  /* opening shot: every frame */
+  var SLOW = 0.42;  /* the opening approach to the boat gets 42% of the scroll, so it plays slowly */
   var FADE = 0.3;   /* seconds of video over which each line fades */
   var set = window.innerWidth / window.innerHeight < 1 ? 'm' : 'd';
   var frames = new Array(N), shown = -1, want = 0, queued = false;
@@ -205,7 +207,7 @@
   var header = document.querySelector('.fusion-tb-header'), solid = null;
   hero.classList.add('sw-scrub--live');
 
-  function src(i) { return '/images/hero/' + set + '/' + ('00' + (i + 1)).slice(-3) + '.webp'; }
+  function src(i) { return '/images/hero-v2/' + set + '/' + ('00' + (i + 1)).slice(-3) + '.webp'; }
   function size() {
     var r = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(stage.clientWidth * r);
@@ -227,7 +229,8 @@
     queued = false;
     var total = hero.offsetHeight - stage.offsetHeight;
     var p = total > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total)) : 0;
-    var t = Math.min(1, p / END) * DUR;
+    var q = Math.min(1, p / END);
+    var t = q < SLOW ? q / SLOW * CUT : CUT + (q - SLOW) / (1 - SLOW) * (DUR - CUT);
     if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     /* header sits over the video while it plays, then returns to its normal look */
     var s = p >= 0.999;
@@ -236,7 +239,7 @@
       header.classList.toggle('sw-solid', s);
       if (s) document.documentElement.style.setProperty('--sw-hh', header.offsetHeight + 'px');
     }
-    want = Math.round(t / DUR * (N - 1));
+    want = Math.min(N - 1, t < CUT ? Math.round(t * 30) : NCUT + Math.round((t - CUT) * 15));
     if (want !== shown) { draw(want); shown = want; }
     panels.forEach(function (o) {
       var op = t < o.a - FADE || t > o.b + FADE ? 0 : t < o.a ? (t - o.a + FADE) / FADE : t > o.b ? (o.b + FADE - t) / FADE : 1;
