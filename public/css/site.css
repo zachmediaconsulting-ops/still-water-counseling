@@ -773,4 +773,6 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
   .fusion-fullwidth.sw-mhero>.fusion-builder-row{display:none}
   .fusion-fullwidth.sw-h1band{padding-top:22px!important;padding-bottom:22px!important}
   .sw-h1band h1{font-size:21px!important;line-height:1.35!important;--fontsize:21!important;margin:0!important}
+  .sw-h1band .fusion-text{margin:0!important}
+  .fusion-fullwidth.sw-h1band{padding-top:30px!important;padding-bottom:30px!important}
 }
