@@ -194,13 +194,15 @@
   var ctx = canvas.getContext && canvas.getContext('2d');
   if (!ctx) return;
   var N = parseInt(hero.getAttribute('data-frames'), 10), DUR = parseFloat(hero.getAttribute('data-duration'));
-  var END = 0.86;   /* the video finishes at 86% of the scroll; the rest holds the last frame for the buttons */
+  var END = 0.94;   /* the video finishes at 94% of the scroll; the rest holds the last frame */
   var FADE = 0.3;   /* seconds of video over which each line fades */
   var set = window.innerWidth / window.innerHeight < 1 ? 'm' : 'd';
   var frames = new Array(N), shown = -1, want = 0, queued = false;
   var panels = [].slice.call(hero.querySelectorAll('.sw-scrub__panel')).map(function (el) {
     return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')) };
   });
+  var bar = hero.querySelector('.sw-scrub__progress span');
+  var header = document.querySelector('.fusion-tb-header'), solid = null;
   hero.classList.add('sw-scrub--live');
 
   function src(i) { return '/images/hero/' + set + '/' + ('00' + (i + 1)).slice(-3) + '.webp'; }
@@ -226,6 +228,14 @@
     var total = hero.offsetHeight - stage.offsetHeight;
     var p = total > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total)) : 0;
     var t = Math.min(1, p / END) * DUR;
+    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    /* header sits over the video while it plays, then returns to its normal look */
+    var s = p >= 0.999;
+    if (header && s !== solid) {
+      solid = s;
+      header.classList.toggle('sw-solid', s);
+      if (s) document.documentElement.style.setProperty('--sw-hh', header.offsetHeight + 'px');
+    }
     want = Math.round(t / DUR * (N - 1));
     if (want !== shown) { draw(want); shown = want; }
     panels.forEach(function (o) {
