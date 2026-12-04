@@ -805,3 +805,6 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 @media (max-width:760px){.ref .ocd-feature__inner{grid-template-columns:1fr}.ref .ocd-feature__photo{max-width:260px;margin:0 auto}}
 .ref .ocd-feature .btn{text-decoration:none!important}
 .ref .ocd-feature__text{max-width:720px}
+
+/* Sidebar services list: hidden once the sidebar stacks under the content (client request) */
+@media (max-width:960px){.ref .aside__card--services{display:none!important}}
