@@ -1032,3 +1032,5 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-intro__grid{align-items:start}
 .post-content #sw-intro-title{margin-top:-6px}
 .post-content .sw-intro__nav .sw-call,.post-content .sw-intro__nav .sw-call a{color:#8a6d23}
+.post-content .sw-intro .sw-gold-em{font-weight:700;color:#8a6d23}
+.post-content .sw-intro .sw-gold-em em{font-style:italic}
