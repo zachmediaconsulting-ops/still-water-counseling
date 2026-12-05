@@ -1114,3 +1114,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .ref .cta-band .btn--ghost:hover,.ref .cta-band .btn--ghost:focus{background:var(--sw-navy);color:#fff;border-color:var(--sw-navy)}
 .ref .cta-band .cta-band__inner>.btn-row{display:flex;max-width:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
 @media (max-width:640px){.ref .cta-band .cta-band__inner>.btn-row{gap:10px}.ref .cta-band .btn-row .btn{padding-left:18px;padding-right:18px}}
+/* quotes + callouts: no left accent bar, simple rounded #f8f8f8 (client request) */
+.ref blockquote,.ref .callout,.sw-prose blockquote{border:0!important;border-radius:14px;background:#f8f8f8}
+.ref blockquote,.sw-prose blockquote{padding:22px 28px}
