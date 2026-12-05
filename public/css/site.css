@@ -1022,3 +1022,8 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 /* gold H1 now sits above "Your Story Matters to Us"; the lead paragraph ends the column */
 .post-content .sw-intro h1.sw-intro__h1{margin:0 0 14px!important}
 .post-content .sw-intro__text p.sw-lead{margin-bottom:0;font-size:clamp(18px,1.6vw,21px)}
+/* home: slim gold bar with the H1, between the hero and "Your Story Matters to Us" */
+.post-content>.sw-h1bar{margin-left:-20px;margin-right:-20px}
+.sw-h1bar{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 20px;background:#8a6d23;text-align:center}
+.post-content .sw-h1bar h1.sw-h1bar__h1{margin:0!important;padding:0!important;font-family:"Trebuchet MS",Helvetica,sans-serif!important;font-size:16px!important;--fontsize:16!important;line-height:1.4!important;font-weight:700!important;letter-spacing:.02em!important;color:#fff!important;text-transform:none!important;text-align:center!important;text-wrap:balance}
+@media (max-width:640px){.post-content .sw-h1bar h1.sw-h1bar__h1{font-size:14px!important;--fontsize:14!important}}
