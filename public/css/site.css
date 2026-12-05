@@ -1281,3 +1281,4 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 @media (prefers-reduced-motion:reduce){.sw-gfe[open]{animation:none}}
 .sw-footer .sw-footer__brand .sw-gfe__box p{color:#5f6b72;max-width:none;margin:0}
 .sw-footer .sw-gfe__box a{color:#273a44;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.ref .about-story__intro{text-align:center;margin-left:auto!important;margin-right:auto!important}
