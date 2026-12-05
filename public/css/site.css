@@ -1264,3 +1264,20 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
   .sw-footer .sw-footer__credit{margin-left:0}
 }
 .sw-footer .sw-footer__bottom .sw-footer__crisis{text-wrap:balance}
+/* Good Faith Estimate pop-up (client request) */
+.sw-footer__gfe-open{margin:18px 0 0!important}
+.sw-footer .sw-gfe-btn{background:none;border:0;padding:0;margin:0;font:inherit;font-size:15px;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sw-footer .sw-gfe-btn:hover{color:#e7c983}
+.sw-gfe{border:0;padding:0;background:transparent;max-width:min(620px,calc(100vw - 32px));width:100%;margin:auto}
+.sw-gfe::backdrop{background:rgba(22,38,51,.72)}
+.sw-gfe__box{position:relative;background:#fff;border-radius:14px;padding:40px 40px 36px;color:#5f6b72;font-family:var(--body_typography-font-family),Arial,sans-serif;font-size:16px;line-height:1.75;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.sw-gfe .sw-gfe__title{margin:0 0 14px;font-family:"Trebuchet MS",Helvetica,sans-serif;font-size:28px;font-weight:700;line-height:1.2;color:#273a44;letter-spacing:0;text-transform:none}
+.sw-gfe__box p{margin:0;color:#5f6b72}
+.sw-gfe__close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#f3f4f5;color:#273a44;font-size:26px;line-height:1;cursor:pointer}
+.sw-gfe__close:hover{background:#273a44;color:#fff}
+.sw-gfe[open]{animation:swGfeIn .25s ease-out}
+@keyframes swGfeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.sw-gfe__box{padding:52px 22px 26px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.sw-gfe[open]{animation:none}}
+.sw-footer .sw-footer__brand .sw-gfe__box p{color:#5f6b72;max-width:none;margin:0}
+.sw-footer .sw-gfe__box a{color:#273a44;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}

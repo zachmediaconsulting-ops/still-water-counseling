@@ -396,3 +396,13 @@
   if (top) top.addEventListener('click', function (e) { if (desktop() && top.getAttribute('href') === '#') { e.preventDefault(); li.classList.toggle('sw-open'); place(); } });
   place();
 })();
+
+/* ---------- Footer: Good Faith Estimate pop-up (client request) ---------- */
+(function () {
+  var dlg = document.getElementById('sw-gfe');
+  var btn = document.querySelector('.sw-gfe-btn');
+  if (!dlg || !btn || typeof dlg.showModal !== 'function') return;
+  btn.addEventListener('click', function () { dlg.showModal(); });
+  dlg.querySelector('.sw-gfe__close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
