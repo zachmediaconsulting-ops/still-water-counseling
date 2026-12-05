@@ -927,7 +927,7 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700.woff2) format("woff2")}
 /* Home: header floats over the video in white, then returns to its normal look once the video is done */
 body:has(#sw-hero) .fusion-tb-header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background-color .7s ease}
-html:has(#sw-hero){scroll-padding-top:var(--sw-hh,170px)}
+html:has(#sw-hero){scroll-padding-top:var(--sw-hh,177px)}
 @media (max-width:800px){html:has(#sw-hero){scroll-padding-top:var(--sw-hh,110px)}}
 body:has(#sw-hero) .fusion-tb-header.sw-solid{background:#fff}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid){background:transparent}
