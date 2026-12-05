@@ -934,8 +934,7 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid){background:transparent}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) *{text-shadow:none!important;box-shadow:none!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) img{box-shadow:none!important}
 .sw-scrub *{text-shadow:none!important}
-body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-1{transition:opacity .7s ease,visibility 0s linear 0s}
-body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+/* desktop: the navy top bar stays in place over the video too (client request) */
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-2{--awb-background-color:transparent;background:transparent!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-imageframe img{filter:brightness(0) invert(1)}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) nav.awb-menu{--awb-color:#fff!important;--awb-active-color:#e7c983!important;--awb-icons-color:#fff!important;--awb-mobile-trigger-color:#fff!important}
@@ -995,3 +994,5 @@ body:has(#sw-hero) .fusion-tb-header .awb-menu .fusion-button{transition:backgro
 body:has(#sw-hero) .fusion-tb-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:inherit;pointer-events:none}
 html:has(#sw-hero){background:#162633}
 /* iOS: the video fills the whole screen, behind Safari's toolbars (stage height 100lvh) */
+/* top contact bar: text vertically centered (theme had 0 above / 5px below) */
+.fusion-tb-header .fusion-builder-row-1{--awb-padding-top:6px!important;--awb-padding-bottom:6px!important;padding-top:6px!important;padding-bottom:6px!important}
