@@ -261,6 +261,16 @@
       o.el.style.transform = 'translateY(' + ((1 - op) * (t < o.a ? 24 : -24)).toFixed(1) + 'px)';
       o.el.classList.toggle('is-on', op > 0.5);
     });
+    swapHeight(t);
+  }
+  /* the changing heading's box blends between the two headings' heights, so the text below stays centred */
+  var swap = hero.querySelector('.sw-scrub__swap'), swapItems = swap ? [].slice.call(swap.children) : [];
+  function swapHeight(t) {
+    if (swapItems.length < 2) return;
+    var A = parseFloat(swapItems[0].getAttribute('data-out')), B = parseFloat(swapItems[1].getAttribute('data-in'));
+    var k = Math.min(1, Math.max(0, (t - A) / (B - A)));   /* 0 = first heading's height, 1 = second's */
+    k = k * k * (3 - 2 * k);
+    swap.style.height = (swapItems[0].offsetHeight * (1 - k) + swapItems[1].offsetHeight * k).toFixed(1) + 'px';
   }
   function tick() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 
