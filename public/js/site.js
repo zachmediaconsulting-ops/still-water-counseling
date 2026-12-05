@@ -330,16 +330,25 @@
     el.classList.remove('sw-rv', 'sw-rv--right', 'sw-in');
     el.style.transitionDelay = '';
   }
+  function reveal(el, delay) {
+    io.unobserve(el);
+    el.style.transitionDelay = delay + 'ms';
+    el.classList.add('sw-in');
+    setTimeout(function () { done(el); }, 1700 + delay);
+  }
   var io = new IntersectionObserver(function (entries) {
     var n = 0;
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting || e.target.classList.contains('sw-in')) return;
       var el = e.target;
-      io.unobserve(el);
-      var step = el.classList.contains('sw-rv--right') ? 220 : 120;
-      el.style.transitionDelay = (n++ * step) + 'ms';
-      el.classList.add('sw-in');
-      setTimeout(function () { done(el); }, 1700 + n * step);
+      if (el.classList.contains('sw-rv--right')) {
+        // link-card buttons: the whole group goes together on an even beat, whatever order they reach the screen
+        [].forEach.call(el.parentNode.children, function (li, i) {
+          if (li.classList.contains('sw-rv') && !li.classList.contains('sw-in')) reveal(li, 350 + i * 260);
+        });
+        return;
+      }
+      reveal(el, n++ * 120);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   picked.forEach(function (el) { io.observe(el); });
