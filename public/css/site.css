@@ -1019,3 +1019,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-linkcards a:hover .sw-linkcard__go,.sw-linkcards a:focus .sw-linkcard__go{transform:translateX(3px)}
 .post-content .sw-intro__nav .sw-call{margin-top:20px;padding:0;text-align:center}
 @media (prefers-reduced-motion:reduce){.sw-linkcard__go{transition:none}}
+/* gold H1 now sits above "Your Story Matters to Us"; the lead paragraph ends the column */
+.post-content .sw-intro h1.sw-intro__h1{margin:0 0 14px!important}
+.post-content .sw-intro__text p.sw-lead{margin-bottom:0;font-size:clamp(18px,1.6vw,21px)}
