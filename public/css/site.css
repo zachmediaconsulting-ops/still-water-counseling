@@ -1241,3 +1241,15 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
   .sw-fcard__btns{align-items:center}
 }
 @media (max-width:1180px){.sw-fcard__dl{width:max-content;max-width:100%;margin:16px auto 0}}
+/* footer: white brand text, larger logo, copyright left + Siloam logo right (client request) */
+.sw-footer .sw-footer__brand img{width:280px}
+.sw-footer .sw-footer__brand p{color:#fff}
+.sw-footer .sw-footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;text-align:left}
+.sw-footer .sw-footer__bottom .sw-footer__crisis{flex:0 0 100%;text-align:center}
+.sw-footer .sw-footer__legal{margin:0;color:#fff;font-size:14px;justify-content:flex-start}
+.sw-footer .sw-footer__credit{margin:0;text-align:right}
+@media (max-width:860px){
+  .sw-footer .sw-footer__bottom{flex-direction:column;justify-content:center;text-align:center}
+  .sw-footer .sw-footer__legal{justify-content:center}
+  .sw-footer .sw-footer__credit{text-align:center}
+}
