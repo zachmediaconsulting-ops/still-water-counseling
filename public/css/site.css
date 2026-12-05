@@ -1064,3 +1064,16 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-rv{opacity:0;transform:translateY(18px);transition-property:opacity,transform!important;transition-duration:1.5s!important;transition-timing-function:cubic-bezier(.25,.6,.3,1)!important}
 .sw-rv.sw-rv--right{transform:translateX(56px)}
 .sw-rv.sw-in{opacity:1;transform:none}
+/* mobile hero: bigger headline + sentence, stacked larger buttons (client request) */
+@media (max-width:640px){
+  .post-content .sw-scrub__line{font-size:clamp(38px,11.4vw,48px);line-height:1.15}
+  .post-content .sw-scrub__sub{font-size:19px}
+  .post-content .sw-scrub__btns{flex-direction:column;align-items:center;gap:16px;margin-top:34px}
+  .post-content .sw-scrub__btns .sw-btn{width:min(100%,300px);padding:18px 28px;font-size:18px;text-align:center}
+}
+@media (max-width:640px) and (max-height:740px){
+  .post-content .sw-scrub__line{font-size:clamp(32px,9.6vw,40px)}
+  .post-content .sw-scrub__sub{font-size:17px;margin-top:16px}
+  .post-content .sw-scrub__btns{gap:12px;margin-top:22px}
+  .post-content .sw-scrub__btns .sw-btn{padding:15px 26px;font-size:17px}
+}
