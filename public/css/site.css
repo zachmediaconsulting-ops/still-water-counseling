@@ -936,8 +936,8 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid){background:transparent}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) *{text-shadow:none!important;box-shadow:none!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) img{box-shadow:none!important}
 .sw-scrub *{text-shadow:none!important}
-body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-1{max-height:60px;overflow:hidden;transition:max-height .7s ease,opacity .7s ease,padding .7s ease}
-body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important}
+body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-1{transition:opacity .7s ease,visibility 0s linear 0s}
+body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-2{--awb-background-color:transparent;background:transparent!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-imageframe img{filter:brightness(0) invert(1)}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) nav.awb-menu{--awb-color:#fff!important;--awb-active-color:#e7c983!important;--awb-icons-color:#fff!important;--awb-mobile-trigger-color:#fff!important}
@@ -946,7 +946,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .awb-menu_desktop .awb-menu_
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .awb-menu .fusion-button{background:#fff!important;color:#273a44!important;border-color:#fff!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .awb-menu__m-toggle{color:#fff!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .awb-menu__m-toggle{background:transparent!important}
-body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-2{padding-top:14px!important}
 
 /* Phones: scroll cue sits right under the headline */
 @media (max-width:640px){.sw-scrub__scroll{position:static;transform:none;margin-top:40px}}
@@ -988,9 +987,9 @@ html.sw-menu-open .awb-menu .fusion-button{background:#fff!important;color:#273a
 .awb-menu.collapse-enabled a.sw-mnav-btn--call{background:transparent!important;color:#fff!important;border:2px solid rgba(255,255,255,.85)!important}
 .awb-menu.collapse-enabled a.sw-mnav-btn--gold{background:#8a6d23!important;color:#fff!important}
 /* header over the hero <-> normal header: everything crossfades together */
-body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-2{transition:background-color .7s ease,padding .7s ease}
+body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-2{transition:background-color .7s ease}
 body:has(#sw-hero) .fusion-tb-header .fusion-imageframe img{transition:filter .7s ease}
 body:has(#sw-hero) .fusion-tb-header .awb-menu__main-a,body:has(#sw-hero) .fusion-tb-header .awb-menu__m-toggle{transition:color .7s ease}
 body:has(#sw-hero) .fusion-tb-header .awb-menu .fusion-button{transition:background-color .7s ease,color .7s ease}
 /* phones: no top contact bar on any page */
-@media (max-width:800px){.fusion-tb-header .fusion-builder-row-1{display:none!important}}
+@media (max-width:800px){.fusion-tb-header .fusion-builder-row-1{display:none!important}.fusion-tb-header .fusion-builder-row-2{padding-top:14px!important}}
