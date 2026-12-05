@@ -996,6 +996,6 @@ html:has(#sw-hero){background:#162633}
 /* iOS: the video fills the whole screen, behind Safari's toolbars (stage height 100lvh) */
 /* top contact bar: text vertically centered (theme had 0 above / 5px below) */
 .fusion-tb-header .fusion-builder-row-1{--awb-padding-top:6px!important;--awb-padding-bottom:6px!important;padding-top:6px!important;padding-bottom:6px!important}
-/* home: top bar is 96% navy over the video, solid once the header turns white */
+/* home: top bar is 94% navy over the video, solid once the header turns white */
 body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-1{transition:background-color .7s ease}
-body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-background-color:rgba(39,58,68,.96)!important;background-color:rgba(39,58,68,.96)!important}
+body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-background-color:rgba(39,58,68,.94)!important;background-color:rgba(39,58,68,.94)!important}
