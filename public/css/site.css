@@ -1282,3 +1282,9 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-footer .sw-footer__brand .sw-gfe__box p{color:#5f6b72;max-width:none;margin:0}
 .sw-footer .sw-gfe__box a{color:#273a44;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .ref .about-story__intro{text-align:center;margin-left:auto!important;margin-right:auto!important}
+/* hero scroll icon: larger (client request) */
+.sw-scrub__scroll{gap:14px}
+.sw-scrub__mouse{width:36px;height:58px;border-width:2.5px;border-radius:19px}
+.sw-scrub__mouse span{top:9px;width:5px;height:11px;margin-left:-2.5px;border-radius:3px}
+.sw-scrub__scroll-label{font-size:15px;letter-spacing:.26em}
+@keyframes sw-mouse{0%{transform:translateY(22px);opacity:.25}25%{opacity:1}75%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:.25}}
