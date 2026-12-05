@@ -1117,3 +1117,13 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 /* quotes + callouts: no left accent bar, simple rounded #f8f8f8 (client request) */
 .ref blockquote,.ref .callout,.sw-prose blockquote{border:0!important;border-radius:14px;background:#f8f8f8}
 .ref blockquote,.sw-prose blockquote{padding:22px 28px}
+/* sidebar "Counseling Services": centered label + individual grey pill buttons with navy arrow circle (client request) */
+.ref .aside__card--services{background:transparent;padding:6px 0 0;gap:16px}
+.ref .aside__card--services h3{color:var(--sw-navy)!important;text-align:center;margin:0}
+.ref .aside__card--services ul{gap:10px}
+.ref .aside__card--services li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 8px 8px 22px!important;border:0!important;border-radius:28px;background:#f3f4f5;color:var(--sw-navy)!important;font-family:"Trebuchet MS",Helvetica,sans-serif;font-weight:700;font-size:16px;line-height:1.25;transition:background-color .2s ease}
+.ref .aside__card--services li a::after{content:"";flex:none;width:38px;height:38px;border-radius:50%;background:var(--sw-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M13.2 4.6a1.6 1.6 0 0 0-2.4 2.1L13.8 10H5.6a2 2 0 0 0 0 4h8.2l-3 3.3a1.6 1.6 0 1 0 2.4 2.1l5.6-6.3a1.6 1.6 0 0 0 0-2.2z'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s ease}
+.ref .aside__card--services li a:hover,.ref .aside__card--services li a:focus{background:var(--sw-mist);color:var(--sw-navy)!important}
+.ref .aside__card--services li a:hover::after,.ref .aside__card--services li a:focus::after{transform:translateX(3px)}
+.ref .aside__card--services li a[aria-current="page"]{background:var(--sw-mist);color:var(--sw-navy)!important}
+@media (prefers-reduced-motion:reduce){.ref .aside__card--services li a::after{transition:none}}
