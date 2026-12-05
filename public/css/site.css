@@ -1079,3 +1079,5 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 }
 /* mobile hero: wider buttons (client request) */
 @media (max-width:640px){.post-content .sw-scrub__btns .sw-btn{width:340px;max-width:calc(100vw - 48px)}}
+/* inner pages: cards sat white-on-white with a shadow; make them flat #f8f8f8 (client request) */
+.ref .facts>div,.ref .values>div,.ref .contact-grid>div,.ref .callout,.ref .pathos li,.ref .svc{background:#f8f8f8;box-shadow:none}
