@@ -1134,3 +1134,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .ref .aside__card--inquire .aside__tel{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 .ref .aside__card--inquire .aside__tel:hover{text-decoration:underline}
 .ref .aside__card--inquire .btn{justify-self:center}
+/* sidebar: phone not bold; headings a bit larger and bold (client request) */
+.ref .aside__card--inquire .aside__tel{font-weight:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ref .aside__card--inquire h3,.ref .aside__card--services h3{font-size:24px;font-weight:700;line-height:1.25}
