@@ -1041,3 +1041,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-pillbtn:hover,.sw-pillbtn:focus{background:#f8fafb;color:var(--sw-navy)}
 .sw-pillbtn:focus-visible{outline:3px solid var(--sw-steel);outline-offset:3px}
 .sw-pillbtn:hover .sw-linkcard__go,.sw-pillbtn:focus .sw-linkcard__go{transform:translateX(3px)}
+/* "Your Story Matters to Us": 10px more space at the top (client request) */
+.sw-intro{padding-top:100px}
+@media (max-width:640px){.sw-intro{padding-top:70px}}
