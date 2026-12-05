@@ -1047,3 +1047,10 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 /* service cards: just the navy arrow button, bottom right (client request) */
 .sw-service .sw-linkcard__go{align-self:flex-end;width:50px;height:50px;margin:2px -6px -10px 0}
 .sw-service:hover .sw-linkcard__go,.sw-service:focus .sw-linkcard__go{transform:translateX(3px)}
+/* inquiry: contact info under "Contact us", note above form, form without frame (client request) */
+.post-content .sw-inquiry .sw-details__head{margin:36px 0 12px}
+.post-content .sw-inquiry ul.sw-details{list-style:none;margin:0;padding:0;gap:10px}
+.post-content .sw-inquiry ul.sw-details li{margin:0;padding:0;font-family:"Trebuchet MS",Helvetica,sans-serif;font-size:22px;line-height:1.35;color:var(--sw-navy)}
+.post-content .sw-inquiry ul.sw-details li::before{content:none}
+.sw-inquiry .sw-form{border:0;box-shadow:none}
+.post-content .sw-inquiry .sw-form .sw-note{grid-column:1/-1;margin:0 0 4px;padding:0;border:0;font-size:15px;line-height:1.6}
