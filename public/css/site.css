@@ -1061,6 +1061,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .post-content .sw-journey .sw-lead{margin-bottom:36px}
 .sw-journey .sw-btn{padding:18px 44px;font-size:18px}
 /* scroll reveal (client request) */
-.sw-rv{opacity:0;transform:translateY(26px);transition-property:opacity,transform!important;transition-duration:.9s!important;transition-timing-function:cubic-bezier(.2,.7,.2,1)!important}
-.sw-rv.sw-rv--right{transform:translateX(70px)}
+.sw-rv{opacity:0;transform:translateY(18px);transition-property:opacity,transform!important;transition-duration:1.5s!important;transition-timing-function:cubic-bezier(.25,.6,.3,1)!important}
+.sw-rv.sw-rv--right{transform:translateX(56px)}
 .sw-rv.sw-in{opacity:1;transform:none}

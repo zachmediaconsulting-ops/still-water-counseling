@@ -336,10 +336,10 @@
       if (!e.isIntersecting) return;
       var el = e.target;
       io.unobserve(el);
-      var step = el.classList.contains('sw-rv--right') ? 180 : 90;
+      var step = el.classList.contains('sw-rv--right') ? 220 : 120;
       el.style.transitionDelay = (n++ * step) + 'ms';
       el.classList.add('sw-in');
-      setTimeout(function () { done(el); }, 1100 + n * step);
+      setTimeout(function () { done(el); }, 1700 + n * step);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   picked.forEach(function (el) { io.observe(el); });
