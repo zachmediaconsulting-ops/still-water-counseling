@@ -999,3 +999,8 @@ html:has(#sw-hero){background:#162633}
 /* home: top bar is 90% navy over the video, solid once the header turns white */
 body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-1{transition:background-color .7s ease}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-background-color:rgba(39,58,68,.9)!important;background-color:rgba(39,58,68,.9)!important}
+/* desktop: larger hero buttons, 20px more space above them */
+@media (min-width:641px){
+  .post-content .sw-scrub__btns{margin-top:52px}
+  .sw-scrub__btns .sw-btn{padding:18px 42px;font-size:18px}
+}
