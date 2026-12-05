@@ -977,3 +977,12 @@ html.sw-menu-open .awb-menu .fusion-button{background:#fff!important;color:#273a
 .awb-menu.collapse-enabled .awb-menu__m-toggle,.awb-menu.collapse-enabled .awb-menu__m-toggle:hover,.awb-menu.collapse-enabled .awb-menu__m-toggle:focus,.awb-menu.collapse-enabled .awb-menu__m-toggle:active{background:transparent!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 .awb-menu.collapse-enabled .awb-menu__m-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .awb-menu.collapse-enabled.mobile-size-full-absolute .awb-menu__main-ul{overscroll-behavior:contain;touch-action:pan-y}
+/* Phone menu: items centered vertically; Learn More replaced by Call Now + Inquire Now (gold) */
+.sw-mnav-cta{display:none!important}
+.awb-menu.collapse-enabled .awb-menu__li_button{display:none!important}
+.awb-menu.collapse-enabled .awb-menu__main-ul>li:first-child{margin-top:auto!important}
+.awb-menu.collapse-enabled .awb-menu__main-ul>li:last-child{margin-bottom:auto!important}
+.awb-menu.collapse-enabled .sw-mnav-cta{display:flex!important;flex-direction:column;align-items:center;gap:14px;margin-top:26px!important}
+.awb-menu.collapse-enabled a.sw-mnav-btn{display:flex;align-items:center;justify-content:center;width:240px!important;min-height:52px;padding:0 24px!important;border-radius:999px!important;font-size:18px!important;font-weight:600!important;text-decoration:none}
+.awb-menu.collapse-enabled a.sw-mnav-btn--call{background:transparent!important;color:#fff!important;border:2px solid rgba(255,255,255,.85)!important}
+.awb-menu.collapse-enabled a.sw-mnav-btn--gold{background:#8a6d23!important;color:#fff!important}

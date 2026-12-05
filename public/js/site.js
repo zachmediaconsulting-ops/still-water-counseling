@@ -40,6 +40,15 @@
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
+    /* phone menu: tapping a real link closes the menu (e.g. Inquire Now scrolling down the home page) */
+    nav.querySelectorAll('.awb-menu__main-ul a[href]:not([href="#"])').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (!nav.classList.contains('expanded') || !toggle) return;
+        nav.classList.remove('expanded');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('sw-menu-open');
+      });
+    });
     /* "Counseling Services" is a href="#" parent: on touch/mobile, tapping it opens the submenu */
     nav.querySelectorAll('.menu-item-has-children > a[href="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
