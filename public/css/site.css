@@ -925,8 +925,6 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 }
 
 @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700.woff2) format("woff2")}
-.sw-scrub__progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18);z-index:2}
-.sw-scrub__progress span{display:block;height:100%;background:linear-gradient(90deg,#9fb6c3,#e7c983);transform:scaleX(0);transform-origin:0 50%}
 /* Home: header floats over the video in white, then returns to its normal look once the video is done */
 body:has(#sw-hero) .fusion-tb-header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background-color .7s ease}
 html:has(#sw-hero){scroll-padding-top:var(--sw-hh,170px)}
@@ -996,8 +994,4 @@ body:has(#sw-hero) .fusion-tb-header .awb-menu .fusion-button{transition:backgro
 /* iOS: when Safari's toolbar/bounce briefly drags the fixed header down, the strip above it shows the header's own colour */
 body:has(#sw-hero) .fusion-tb-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:inherit;pointer-events:none}
 html:has(#sw-hero){background:#162633}
-/* iOS: the video fills the whole screen (behind Safari's toolbars); text and the progress bar stay in the visible part */
-@supports (height:100dvh){
-  .sw-scrub__panel{bottom:calc(100lvh - 100dvh)}
-  .sw-scrub__progress{bottom:calc(100lvh - 100dvh)}
-}
+/* iOS: the video fills the whole screen, behind Safari's toolbars (stage height 100lvh) */

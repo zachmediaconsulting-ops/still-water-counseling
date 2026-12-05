@@ -217,7 +217,6 @@
     return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')),
              f: parseFloat(el.getAttribute('data-fade')) || FADE };
   });
-  var bar = hero.querySelector('.sw-scrub__progress span');
   var header = document.querySelector('.fusion-tb-header'), solid = null;
   hero.classList.add('sw-scrub--live');
 
@@ -245,7 +244,6 @@
     var p = total > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total)) : 0;
     var q = Math.min(1, p / END);
     var t = q < SLOW ? q / SLOW * CUT : CUT + (q - SLOW) / (1 - SLOW) * (DUR - CUT);
-    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     /* header sits over the video while it plays, then returns to its normal look */
     var s = p >= 0.999;
     if (header && s !== solid) {
