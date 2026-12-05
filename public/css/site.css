@@ -1138,4 +1138,4 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .ref .aside__card--inquire .aside__tel{font-weight:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ref .aside__card--inquire h3,.ref .aside__card--services h3{font-size:24px;font-weight:700;line-height:1.25}
 .ref .pathos li{border-radius:999px;padding:14px 32px 14px 16px}
-@media (max-width:640px){.ref .pathos li{border-radius:44px;padding:14px 22px 14px 14px}}
+@media (max-width:640px){.ref .pathos li{border-radius:16px;padding:14px 16px}}
