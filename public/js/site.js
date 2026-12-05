@@ -251,7 +251,7 @@
     if (header && s !== solid) {
       solid = s;
       header.classList.toggle('sw-solid', s);
-      if (s) document.documentElement.style.setProperty('--sw-hh', header.offsetHeight + 'px');
+      if (s) setTimeout(function () { document.documentElement.style.setProperty('--sw-hh', header.offsetHeight + 'px'); }, 750);
     }
     want = Math.min(N - 1, t < CUT ? Math.round(t * 30) : NCUT + Math.round((t - CUT) * 15));
     if (want !== shown) { draw(want); shown = want; }

@@ -928,15 +928,16 @@ a.sw-textlink:hover,a.sw-textlink:focus{text-decoration:underline}
 .sw-scrub__progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18);z-index:2}
 .sw-scrub__progress span{display:block;height:100%;background:linear-gradient(90deg,#9fb6c3,#e7c983);transform:scaleX(0);transform-origin:0 50%}
 /* Home: header floats over the video in white, then returns to its normal look once the video is done */
-body:has(#sw-hero) .fusion-tb-header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background-color .35s ease,box-shadow .35s ease}
+body:has(#sw-hero) .fusion-tb-header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background-color .7s ease}
 html:has(#sw-hero){scroll-padding-top:var(--sw-hh,170px)}
-@media (max-width:800px){html:has(#sw-hero){scroll-padding-top:var(--sw-hh,144px)}}
-body:has(#sw-hero) .fusion-tb-header.sw-solid{background:#fff;box-shadow:0 6px 24px -14px rgba(22,38,51,.45)}
+@media (max-width:800px){html:has(#sw-hero){scroll-padding-top:var(--sw-hh,110px)}}
+body:has(#sw-hero) .fusion-tb-header.sw-solid{background:#fff}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid){background:transparent}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) *{text-shadow:none!important;box-shadow:none!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) img{box-shadow:none!important}
 .sw-scrub *{text-shadow:none!important}
-body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{display:none}
+body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-1{max-height:60px;overflow:hidden;transition:max-height .7s ease,opacity .7s ease,padding .7s ease}
+body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-2{--awb-background-color:transparent;background:transparent!important}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-imageframe img{filter:brightness(0) invert(1)}
 body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) nav.awb-menu{--awb-color:#fff!important;--awb-active-color:#e7c983!important;--awb-icons-color:#fff!important;--awb-mobile-trigger-color:#fff!important}
@@ -986,3 +987,10 @@ html.sw-menu-open .awb-menu .fusion-button{background:#fff!important;color:#273a
 .awb-menu.collapse-enabled a.sw-mnav-btn{display:flex;align-items:center;justify-content:center;width:240px!important;min-height:52px;padding:0 24px!important;border-radius:999px!important;font-size:18px!important;font-weight:600!important;text-decoration:none}
 .awb-menu.collapse-enabled a.sw-mnav-btn--call{background:transparent!important;color:#fff!important;border:2px solid rgba(255,255,255,.85)!important}
 .awb-menu.collapse-enabled a.sw-mnav-btn--gold{background:#8a6d23!important;color:#fff!important}
+/* header over the hero <-> normal header: everything crossfades together */
+body:has(#sw-hero) .fusion-tb-header .fusion-builder-row-2{transition:background-color .7s ease,padding .7s ease}
+body:has(#sw-hero) .fusion-tb-header .fusion-imageframe img{transition:filter .7s ease}
+body:has(#sw-hero) .fusion-tb-header .awb-menu__main-a,body:has(#sw-hero) .fusion-tb-header .awb-menu__m-toggle{transition:color .7s ease}
+body:has(#sw-hero) .fusion-tb-header .awb-menu .fusion-button{transition:background-color .7s ease,color .7s ease}
+/* phones: no top contact bar on any page */
+@media (max-width:800px){.fusion-tb-header .fusion-builder-row-1{display:none!important}}
