@@ -1044,3 +1044,6 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 /* "Your Story Matters to Us": 10px more space at the top (client request) */
 .sw-intro{padding-top:100px}
 @media (max-width:640px){.sw-intro{padding-top:70px}}
+/* service cards: just the navy arrow button, bottom right (client request) */
+.sw-service .sw-linkcard__go{align-self:flex-end;width:50px;height:50px;margin:2px -6px -10px 0}
+.sw-service:hover .sw-linkcard__go,.sw-service:focus .sw-linkcard__go{transform:translateX(3px)}
