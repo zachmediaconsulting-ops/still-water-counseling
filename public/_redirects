@@ -15,6 +15,11 @@
 /wp-admin/*  /  301
 /wp-login.php  /  301
 /wp-content/uploads/*  /  301
+# Old single-counselor pages now live under About Us
+/still-water-counselor-carol-boothroyd/  /midland-mi-professional-counselors/carol-boothroyd/  301
+/still-water-counselor-carol-boothroyd  /midland-mi-professional-counselors/carol-boothroyd/  301
+/still-water-counselor-rob-boothroyd/  /midland-mi-professional-counselors/rob-boothroyd/  301
+/still-water-counselor-rob-boothroyd  /midland-mi-professional-counselors/rob-boothroyd/  301
 # Merged: the old About page now lives as a section on the About Us (counselors) page
 /about-still-water-professional-counseling/  /midland-mi-professional-counselors/  301
 /about-still-water-professional-counseling  /midland-mi-professional-counselors/  301

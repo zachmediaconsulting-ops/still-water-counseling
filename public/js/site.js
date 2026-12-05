@@ -150,18 +150,14 @@
     });
   });
 
-  /* ---------- Internal pages (reference layouts): counselor bio pop-ups + scroll entrances ---------- */
+  /* ---------- Internal pages (reference layouts): counselor back link + scroll entrances ---------- */
   var refMain = document.querySelector('main.ref');
   if (refMain) {
-    refMain.querySelectorAll('[data-bio]').forEach(function (btn) {  /* cards and the quick strip */
-      var dlg = document.getElementById(btn.getAttribute('data-bio'));
-      if (!dlg || typeof dlg.showModal !== 'function') return;
-      btn.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
-      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-      var x = dlg.querySelector('.bio__close'); if (x) x.addEventListener('click', function () { dlg.close(); });
+    var back = refMain.querySelector('.sw-back');  /* counselor pages: return to the exact spot they came from */
+    if (back) back.addEventListener('click', function (e) {
+      try { var r = document.referrer && new URL(document.referrer); } catch (x) { r = null; }
+      if (r && r.origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
     });
-    var h = location.hash.slice(1);  // links from the home page counselor cards, e.g. #carol-boothroyd
-    if (h) { var d = document.getElementById('bio-' + h); if (d && d.showModal) d.showModal(); }
 
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var groups = [
