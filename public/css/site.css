@@ -1077,3 +1077,8 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
   .post-content .sw-scrub__btns{gap:12px;margin-top:22px}
   .post-content .sw-scrub__btns .sw-btn{padding:15px 26px;font-size:17px}
 }
+/* mobile: pinned "Your Story Matters" while link cards scrub in (client request) */
+.sw-pin{margin:0 -20px;background:#fff}
+.sw-pin>.sw-intro{position:sticky;margin:0!important}
+.sw-cardscrub .sw-intro{overflow-x:clip}
+.sw-cardscrub .sw-linkcards>li{opacity:0;will-change:transform,opacity}
