@@ -1008,3 +1008,14 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-scrub__swap{display:grid;grid-template-rows:100%;justify-items:center;align-items:end}
 .sw-scrub__swap>*{grid-area:1/1}
 .sw-scrub__swap>:not(:first-child){opacity:0;visibility:hidden}
+/* Home intro (client request): "Your Story Matters to Us" a little smaller; links as rounded cards with navy arrow buttons */
+.post-content #sw-intro-title{font-size:clamp(34px,4.2vw,54px)}
+.sw-linklist.sw-linkcards{display:grid;gap:14px;border:0}
+.sw-linkcards li{border:0}
+.sw-linkcards a{gap:16px;padding:16px 16px 16px 30px;border-radius:999px;background:#f3f4f5;font-weight:700;font-size:clamp(21px,1.9vw,26px);transition:background-color .2s ease}
+.sw-linkcards a:hover,.sw-linkcards a:focus{background:var(--sw-mist)}
+.sw-linkcards a:focus-visible{outline:3px solid var(--sw-steel);outline-offset:3px}
+.sw-linkcard__go{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sw-navy);color:#fff;transition:transform .2s ease}
+.sw-linkcards a:hover .sw-linkcard__go,.sw-linkcards a:focus .sw-linkcard__go{transform:translateX(3px)}
+.sw-intro__nav .sw-call{margin-top:20px;padding-left:30px}
+@media (prefers-reduced-motion:reduce){.sw-linkcard__go{transition:none}}
