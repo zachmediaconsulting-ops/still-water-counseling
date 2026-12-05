@@ -1196,4 +1196,11 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
   .ref .sw-profile__btns{flex-direction:column;align-items:stretch}
   .ref .sw-profile__btns .btn{text-align:center;justify-content:center}
 }
+/* counselor pages: bulleted certifications + "Counselor Bio" heading (desktop; mobile keeps the approved plain layout) */
+@media (min-width:861px){
+  .ref .sw-profile__cred{text-align:left;padding:26px 28px 26px 30px}
+  .ref .sw-profile__cred li{position:relative;padding-left:22px}
+  .ref .sw-profile__cred li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--navy)}
+  .ref .sw-profile__biolabel{text-align:left;margin-top:-6px!important}
 }
+@media (max-width:860px){.ref .sw-profile__biolabel{display:none}}
