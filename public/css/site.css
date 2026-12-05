@@ -1077,3 +1077,5 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
   .post-content .sw-scrub__btns{gap:12px;margin-top:22px}
   .post-content .sw-scrub__btns .sw-btn{padding:15px 26px;font-size:17px}
 }
+/* mobile hero: wider buttons (client request) */
+@media (max-width:640px){.post-content .sw-scrub__btns .sw-btn{width:340px;max-width:calc(100vw - 48px)}}

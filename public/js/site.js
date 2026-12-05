@@ -294,16 +294,6 @@
   window.addEventListener('resize', function () { size(); tick(); });
   update();
 
-  /* "Learn more" / scroll cue / "Start your journey": smooth scroll to their section */
-  hero.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var el = document.getElementById(a.getAttribute('href').slice(1));
-      if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      history.replaceState(null, '', a.getAttribute('href'));
-    });
-  });
 })();
 
 /* Scroll reveal: content fades up as it enters the viewport; link-card buttons slide in from the right, one at a time (client request). */
@@ -352,4 +342,40 @@
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   picked.forEach(function (el) { io.observe(el); });
+})();
+
+/* Gentle scroll for in-page links (hero buttons, menu "Inquire Here", link cards): eased glide instead of a jump (client request). */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var raf = 0;
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+  function targetY(el) {
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.scrollY - pad));
+  }
+  function glide(el) {
+    stop();
+    var y0 = window.scrollY, dist = Math.abs(targetY(el) - y0);
+    var dur = Math.min(2400, Math.max(900, 700 + dist * 0.22)), t0 = performance.now();
+    function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // ease in-out
+      window.scrollTo({ top: y0 + (targetY(el) - y0) * e, behavior: 'instant' });
+      raf = t < 1 ? requestAnimationFrame(step) : 0;
+    }
+    raf = requestAnimationFrame(step);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || url.origin !== location.origin || url.hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    history.replaceState(null, '', url.hash);
+    if (reduce) window.scrollTo({ top: targetY(el), behavior: 'instant' }); else glide(el);
+  });
 })();
