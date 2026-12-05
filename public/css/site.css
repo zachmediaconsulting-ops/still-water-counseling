@@ -1036,3 +1036,8 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 /* faith band: wheel removed (client request); heading and text centered */
 .sw-band__inner{justify-content:center;text-align:center}
 .sw-band__inner>div{max-width:900px}
+/* "See All Counselor Bios": same pill as the intro link cards (white, since this band is light grey) */
+.sw-pillbtn{display:inline-flex;flex:none;align-items:center;justify-content:space-between;gap:28px;padding:14px 14px 14px 30px;border-radius:999px;background:#fff;font-family:"Trebuchet MS",Helvetica,sans-serif;font-weight:700;font-size:clamp(19px,1.6vw,22px);line-height:1.2;color:var(--sw-navy);text-decoration:none;white-space:nowrap;transition:background-color .2s ease}
+.sw-pillbtn:hover,.sw-pillbtn:focus{background:#f8fafb;color:var(--sw-navy)}
+.sw-pillbtn:focus-visible{outline:3px solid var(--sw-steel);outline-offset:3px}
+.sw-pillbtn:hover .sw-linkcard__go,.sw-pillbtn:focus .sw-linkcard__go{transform:translateX(3px)}
