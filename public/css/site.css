@@ -993,3 +993,6 @@ body:has(#sw-hero) .fusion-tb-header .awb-menu__main-a,body:has(#sw-hero) .fusio
 body:has(#sw-hero) .fusion-tb-header .awb-menu .fusion-button{transition:background-color .7s ease,color .7s ease}
 /* phones: no top contact bar on any page */
 @media (max-width:800px){.fusion-tb-header .fusion-builder-row-1{display:none!important}.fusion-tb-header .fusion-builder-row-2{padding-top:14px!important}}
+/* iOS: when Safari's toolbar/bounce briefly drags the fixed header down, the strip above it shows the header's own colour */
+body:has(#sw-hero) .fusion-tb-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:inherit;pointer-events:none}
+html:has(#sw-hero){background:#162633}
