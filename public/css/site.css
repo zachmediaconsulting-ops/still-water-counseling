@@ -1081,3 +1081,10 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 @media (max-width:640px){.post-content .sw-scrub__btns .sw-btn{width:340px;max-width:calc(100vw - 48px)}}
 /* inner pages: cards sat white-on-white with a shadow; make them flat #f8f8f8 (client request) */
 .ref .facts>div,.ref .values>div,.ref .contact-grid>div,.ref .callout,.ref .pathos li,.ref .svc{background:#f8f8f8;box-shadow:none}
+/* sex addiction page: plain centered results note + dark partners callout (client request) */
+.ref .callout.sw-plainnote{background:none;border:0;border-radius:0;padding:8px 0;text-align:center}
+.ref .sw-darkcallout{margin:44px 0 8px;padding:clamp(28px,4vw,44px);border-radius:var(--radius,14px);background:var(--sw-navy,#273a44);color:#fff;text-align:center}
+.ref .sw-darkcallout h3{margin:0 0 12px;color:#fff}
+.ref .sw-darkcallout p{margin:0 auto 26px;max-width:56ch;color:rgba(255,255,255,.86)}
+.ref .sw-darkcallout .sw-darkcallout__btn{display:inline-block;background:#fff;color:var(--sw-navy,#273a44);border:0}
+.ref .sw-darkcallout .sw-darkcallout__btn:hover,.ref .sw-darkcallout .sw-darkcallout__btn:focus{background:var(--sw-mist);color:var(--sw-navy,#273a44)}
