@@ -1093,10 +1093,24 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .ref .pathos b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--sw-navy);color:#fff;font-family:"Trebuchet MS",Helvetica,sans-serif;font-weight:700;font-size:28px;line-height:1}
 @media (max-width:640px){.ref .pathos li{grid-template-columns:46px 1fr;gap:14px;padding:14px 16px}.ref .pathos b{width:46px;height:46px;font-size:23px}}
 /* sex addiction page: video in its own full-width navy section (client request) */
-.ref .sw-videoband{background:var(--sw-deep);padding:clamp(60px,8vw,96px) 0;text-align:center}
+.ref .sw-videoband{background:var(--sw-navy);padding:clamp(60px,8vw,96px) 0;text-align:center}
 .ref .sw-videoband__inner{max-width:900px}
 .ref .sw-videoband h2{margin:0 0 12px;color:#fff}
 .ref .sw-videoband p{color:rgba(255,255,255,.86)}
 .ref .sw-videoband .video{margin:28px 0 0}
-.ref .sw-videoband .video__frame{background:var(--sw-navy)}
+.ref .sw-videoband .video__frame{background:var(--sw-deep)}
 .ref .sw-videoband .video__cap,.ref .sw-videoband .video__cap a{color:rgba(255,255,255,.8)}
+/* closing CTA band on all pages: light #f8f8f8, centered, buttons side by side underneath (client request) */
+.ref .cta-band.band--deep,.ref .cta-band{background:#f8f8f8}
+.ref .cta-band .wheel-bg{display:none}
+.ref .cta-band__inner{flex-direction:column;justify-content:center;text-align:center;gap:28px}
+.ref .cta-band__inner>div{justify-items:center;max-width:720px}
+.ref .cta-band h2{color:var(--sw-navy)!important}
+.ref .cta-band .lede{color:var(--sw-text)}
+.ref .cta-band .btn-row{justify-content:center}
+.ref .cta-band .btn--primary{background:var(--sw-navy)!important;border-color:var(--sw-navy)!important;color:#fff!important}
+.ref .cta-band .btn--primary:hover,.ref .cta-band .btn--primary:focus{background:var(--sw-deep)!important;border-color:var(--sw-deep)!important;color:#fff!important}
+.ref .cta-band .btn--ghost{color:var(--sw-navy);border-color:var(--sw-navy)}
+.ref .cta-band .btn--ghost:hover,.ref .cta-band .btn--ghost:focus{background:var(--sw-navy);color:#fff;border-color:var(--sw-navy)}
+.ref .cta-band .cta-band__inner>.btn-row{display:flex;max-width:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
+@media (max-width:640px){.ref .cta-band .cta-band__inner>.btn-row{gap:10px}.ref .cta-band .btn-row .btn{padding-left:18px;padding-right:18px}}
