@@ -305,3 +305,42 @@
     });
   });
 })();
+
+/* Scroll reveal: content fades up as it enters the viewport; link-card buttons slide in from the right, one at a time (client request). */
+(function () {
+  var main = document.getElementById('main');
+  if (!main || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = 'h1,h2,h3,h4,h5,p,figure,img,blockquote,table,form,iframe,.sw-service,.sw-person,.sw-btn,.sw-pillbtn,.sw-linkcards>li,.sw-details,.fusion-imageframe,.fusion-button,.fusion-separator,ul:not([class]),ol:not([class])';
+  var picked = [];
+  main.querySelectorAll(SEL).forEach(function (el) {
+    if (el.closest('#sw-hero,.sw-h1bar,.fusion-tb-header,.hp-field')) return;
+    for (var i = 0; i < picked.length; i++) if (picked[i].contains(el)) return;
+    picked.push(el);
+  });
+  var vh = window.innerHeight;
+  picked = picked.filter(function (el) {
+    var r = el.getBoundingClientRect();
+    return r.top > vh * 0.9 || r.bottom < 0; // leave what's already on screen alone
+  });
+  picked.forEach(function (el) {
+    el.classList.add('sw-rv');
+    if (el.matches('.sw-linkcards>li')) el.classList.add('sw-rv--right');
+  });
+  function done(el) {
+    el.classList.remove('sw-rv', 'sw-rv--right', 'sw-in');
+    el.style.transitionDelay = '';
+  }
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      var step = el.classList.contains('sw-rv--right') ? 180 : 90;
+      el.style.transitionDelay = (n++ * step) + 'ms';
+      el.classList.add('sw-in');
+      setTimeout(function () { done(el); }, 1100 + n * step);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  picked.forEach(function (el) { io.observe(el); });
+})();
