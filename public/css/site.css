@@ -1028,3 +1028,7 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-h1bar{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 20px;background:#8a6d23;text-align:center}
 .post-content .sw-h1bar h1.sw-h1bar__h1{margin:0!important;padding:0!important;font-family:"Trebuchet MS",Helvetica,sans-serif!important;font-size:16px!important;--fontsize:16!important;line-height:1.4!important;font-weight:700!important;letter-spacing:.02em!important;color:#fff!important;text-transform:none!important;text-align:center!important;text-wrap:balance}
 @media (max-width:640px){.sw-h1bar{padding:8px 12px}.post-content .sw-h1bar h1.sw-h1bar__h1{white-space:nowrap;letter-spacing:0!important;font-size:min(14px,3.45vw)!important;--fontsize:14!important}}
+/* intro balance (client mockup): both columns start at the same line; call line in gold */
+.sw-intro__grid{align-items:start}
+.post-content #sw-intro-title{margin-top:-6px}
+.post-content .sw-intro__nav .sw-call,.post-content .sw-intro__nav .sw-call a{color:#8a6d23}
