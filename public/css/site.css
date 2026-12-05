@@ -1004,3 +1004,7 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
   .post-content .sw-scrub__btns{margin-top:52px}
   .sw-scrub__btns .sw-btn{padding:18px 42px;font-size:18px}
 }
+/* hero: the call-to-action heading changes ("We can help.") as the video rises to the woman */
+.sw-scrub__swap{display:grid;justify-items:center;align-items:center}
+.sw-scrub__swap>*{grid-area:1/1}
+.sw-scrub__swap>:not(:first-child){opacity:0;visibility:hidden}

@@ -213,7 +213,7 @@
   var FADE = 0.3;   /* seconds of video over which each line fades */
   var set = window.innerWidth / window.innerHeight < 1 ? 'm' : 'd';
   var frames = new Array(N), shown = -1, want = 0, queued = false;
-  var panels = [].slice.call(hero.querySelectorAll('.sw-scrub__panel')).map(function (el) {
+  var panels = [].slice.call(hero.querySelectorAll('.sw-scrub__panel, .sw-scrub__swap > [data-in]')).map(function (el) {
     return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')),
              f: parseFloat(el.getAttribute('data-fade')) || FADE };
   });
