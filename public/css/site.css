@@ -1083,7 +1083,7 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .ref .facts>div,.ref .values>div,.ref .contact-grid>div,.ref .callout,.ref .pathos li,.ref .svc{background:#f8f8f8;box-shadow:none}
 /* sex addiction page: plain centered results note + dark partners callout (client request) */
 .ref .callout.sw-plainnote{background:none;border:0;border-radius:0;padding:8px 0;text-align:center}
-.ref .sw-darkcallout{margin:44px 0 8px;padding:clamp(28px,4vw,44px);border-radius:var(--radius,14px);background:var(--sw-navy,#273a44);color:#fff;text-align:center}
+.ref .sw-darkcallout{margin:60px 0 8px;padding:clamp(28px,4vw,44px);border-radius:var(--radius,14px);background:var(--sw-navy,#273a44);color:#fff;text-align:center}
 .ref .sw-darkcallout h3{margin:0 0 12px;color:#fff}
 .ref .sw-darkcallout p{margin:0 auto 26px;max-width:56ch;color:rgba(255,255,255,.86)}
 .ref .sw-darkcallout .sw-darkcallout__btn{display:inline-block;background:#fff;color:var(--sw-navy,#273a44);border:0}
@@ -1092,3 +1092,11 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .ref .pathos li{grid-template-columns:56px 1fr;gap:18px;align-items:center;padding:16px 20px;border-radius:16px}
 .ref .pathos b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--sw-navy);color:#fff;font-family:"Trebuchet MS",Helvetica,sans-serif;font-weight:700;font-size:28px;line-height:1}
 @media (max-width:640px){.ref .pathos li{grid-template-columns:46px 1fr;gap:14px;padding:14px 16px}.ref .pathos b{width:46px;height:46px;font-size:23px}}
+/* sex addiction page: video in its own full-width navy section (client request) */
+.ref .sw-videoband{background:var(--sw-deep);padding:clamp(60px,8vw,96px) 0;text-align:center}
+.ref .sw-videoband__inner{max-width:900px}
+.ref .sw-videoband h2{margin:0 0 12px;color:#fff}
+.ref .sw-videoband p{color:rgba(255,255,255,.86)}
+.ref .sw-videoband .video{margin:28px 0 0}
+.ref .sw-videoband .video__frame{background:var(--sw-navy)}
+.ref .sw-videoband .video__cap,.ref .sw-videoband .video__cap a{color:rgba(255,255,255,.8)}
