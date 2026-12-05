@@ -306,47 +306,6 @@
   });
 })();
 
-/* Mobile: "Your Story Matters" link cards scrub in from the right while the section holds in place (client request). */
-(function () {
-  var sec = document.querySelector('.sw-intro');
-  var nav = sec && sec.querySelector('.sw-linkcards');
-  if (!nav || !window.matchMedia('(max-width: 640px)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards = [].slice.call(nav.children);
-  var pin = document.createElement('div');
-  pin.className = 'sw-pin';
-  sec.parentNode.insertBefore(pin, sec);
-  pin.appendChild(sec);
-  document.documentElement.classList.add('sw-cardscrub');
-  var D = 0, start = 0;
-  function layout() {
-    var vh = window.innerHeight, H = sec.offsetHeight;
-    var nr = nav.getBoundingClientRect(), sr = sec.getBoundingClientRect();
-    var navMid = nr.top - sr.top + nr.height / 2;
-    var top = Math.max(vh / 2 - navMid, vh - H);
-    D = Math.round(vh * 1.1);
-    sec.style.top = top + 'px';
-    pin.style.height = (H + D) + 'px';
-    start = pin.getBoundingClientRect().top + window.scrollY - top;
-    update();
-  }
-  function update() {
-    var p = Math.min(1, Math.max(0, (window.scrollY - start) / D));
-    var n = cards.length;
-    cards.forEach(function (li, i) {
-      // each card gets its own slice of the hold; finish with a little breathing room at the end
-      var q = Math.min(1, Math.max(0, (p * 1.15 - i / n) * n));
-      q = q * q * (3 - 2 * q);
-      li.style.opacity = q;
-      li.style.transform = 'translateX(' + ((1 - q) * 70).toFixed(1) + 'px)';
-    });
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  window.addEventListener('load', layout);
-  layout();
-})();
-
 /* Scroll reveal: content fades up as it enters the viewport; link-card buttons slide in from the right, one at a time (client request). */
 (function () {
   var main = document.getElementById('main');
@@ -355,7 +314,6 @@
   var picked = [];
   main.querySelectorAll(SEL).forEach(function (el) {
     if (el.closest('#sw-hero,.sw-h1bar,.fusion-tb-header,.hp-field')) return;
-    if (el.matches('.sw-linkcards>li') && document.documentElement.classList.contains('sw-cardscrub')) return;
     for (var i = 0; i < picked.length; i++) if (picked[i].contains(el)) return;
     picked.push(el);
   });
