@@ -1288,3 +1288,7 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-scrub__mouse span{top:9px;width:5px;height:11px;margin-left:-2.5px;border-radius:3px}
 .sw-scrub__scroll-label{font-size:15px;letter-spacing:.26em}
 @keyframes sw-mouse{0%{transform:translateY(22px);opacity:.25}25%{opacity:1}75%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:.25}}
+/* hero: the scroll cue stays until the hand-in-the-water shot, then the buttons arrive (client request) */
+.sw-scrub__scrollwrap{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;pointer-events:none;z-index:2}
+.sw-scrub__scrollwrap .sw-scrub__scroll{position:static;transform:none;margin:0;pointer-events:auto}
+@media (max-width:640px){.sw-scrub__scrollwrap{bottom:calc(100lvh - 100svh + 44px)}}
