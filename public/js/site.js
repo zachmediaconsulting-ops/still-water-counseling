@@ -261,15 +261,20 @@
     swapHeight(t);
     placeCue(t);
   }
-  /* phones: the scroll cue holds one spot that sits under both the opening line and the second headline + sentence,
-     so it stays still while the text changes around it (client request) */
+  /* the opening line starts at the same height as the later headlines, instead of centring lower on its own;
+     on phones the scroll cue holds one spot under both, so it stays still while the text changes (client request) */
   var cue = hero.querySelector('.sw-scrub__scrollwrap'), firstLine = hero.querySelector('.sw-scrub__panel .sw-scrub__line');
+  var firstPanel = firstLine && firstLine.parentNode;
   var ctaPanel = hero.querySelector('.sw-scrub__panel--cta'), sub = hero.querySelector('.sw-scrub__sub');
   var phone = window.matchMedia('(max-width: 640px)');
-  function placeCue() {
-    if (!cue || !firstLine || !ctaPanel || !sub) return;
+  function placeCue(t) {
+    if (!firstLine || !ctaPanel || !sub || !swap) return;
+    if (swapItems.length && t > parseFloat(swapItems[0].getAttribute('data-out'))) return;   /* measured while the first headline is up; the cue has faded by the swap */
+    firstPanel.style.justifyContent = 'flex-start';
+    firstPanel.style.paddingTop = Math.round(swap.offsetTop) + 'px';
+    if (!cue) return;
     if (!phone.matches) { cue.style.top = ''; return; }
-    var y1 = firstLine.parentNode.offsetTop + firstLine.offsetTop + firstLine.offsetHeight + 32;
+    var y1 = firstPanel.offsetTop + firstLine.offsetTop + firstLine.offsetHeight + 32;
     var y2 = ctaPanel.offsetTop + sub.offsetTop + sub.offsetHeight + 32;
     cue.style.top = Math.round(Math.max(y1, y2)) + 'px';
   }
