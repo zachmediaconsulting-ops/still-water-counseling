@@ -1292,3 +1292,4 @@ body:has(#sw-hero) .fusion-tb-header:not(.sw-solid) .fusion-builder-row-1{--awb-
 .sw-scrub__scrollwrap{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;pointer-events:none;z-index:2}
 .sw-scrub__scrollwrap .sw-scrub__scroll{position:static;transform:none;margin:0;pointer-events:auto}
 @media (max-width:640px){.sw-scrub__scrollwrap{bottom:calc(100lvh - 100svh + 44px)}}
+@media (max-width:640px){.sw-scrub__scrollwrap{bottom:auto;top:auto}}

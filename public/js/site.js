@@ -258,6 +258,21 @@
       o.el.classList.toggle('is-on', op > 0.5);
     });
     swapHeight(t);
+    placeCue(t);
+  }
+  /* phones: the scroll cue sits under the headline: first under the opening line, then where the buttons will appear */
+  var cue = hero.querySelector('.sw-scrub__scrollwrap'), firstLine = hero.querySelector('.sw-scrub__panel .sw-scrub__line');
+  var ctaPanel = hero.querySelector('.sw-scrub__panel--cta'), btnRow = hero.querySelector('.sw-scrub__btns');
+  var phone = window.matchMedia('(max-width: 640px)');
+  function placeCue(t) {
+    if (!cue || !firstLine || !ctaPanel || !btnRow) return;
+    if (!phone.matches) { cue.style.top = ''; return; }
+    var y1 = firstLine.offsetTop + firstLine.offsetHeight + 40;
+    var y2 = ctaPanel.offsetTop + btnRow.offsetTop;
+    var A = parseFloat(firstLine.parentNode.getAttribute('data-out')), B = parseFloat(ctaPanel.getAttribute('data-in'));
+    var k = Math.min(1, Math.max(0, (t - A) / (B - A)));
+    k = k * k * (3 - 2 * k);
+    cue.style.top = (y1 * (1 - k) + y2 * k).toFixed(1) + 'px';
   }
   /* the changing heading's box blends between the two headings' heights, so the text below stays centred */
   var swap = hero.querySelector('.sw-scrub__swap'), swapItems = swap ? [].slice.call(swap.children) : [];
