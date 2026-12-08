@@ -211,7 +211,8 @@
   var frames = new Array(N), shown = -1, want = 0, queued = false;
   var panels = [].slice.call(hero.querySelectorAll('.sw-scrub__panel, .sw-scrub__swap > [data-in], .sw-scrub__scrollwrap, .sw-scrub__btns[data-in]')).map(function (el) {
     return { el: el, a: parseFloat(el.getAttribute('data-in')), b: parseFloat(el.getAttribute('data-out')),
-             f: parseFloat(el.getAttribute('data-fade')) || FADE };
+             f: parseFloat(el.getAttribute('data-fade')) || FADE,
+             still: el.classList.contains('sw-scrub__scrollwrap') };  /* the scroll cue fades in place */
   });
   var header = document.querySelector('.fusion-tb-header'), solid = null;
   hero.classList.add('sw-scrub--live');
@@ -254,25 +255,23 @@
       if (o.a === 0 && t <= o.b) op = 1;
       o.el.style.opacity = op;
       o.el.style.visibility = op > 0.02 ? 'visible' : 'hidden';
-      o.el.style.transform = 'translateY(' + ((1 - op) * (t < o.a ? 24 : -24)).toFixed(1) + 'px)';
+      if (!o.still) o.el.style.transform = 'translateY(' + ((1 - op) * (t < o.a ? 24 : -24)).toFixed(1) + 'px)';
       o.el.classList.toggle('is-on', op > 0.5);
     });
     swapHeight(t);
     placeCue(t);
   }
-  /* phones: the scroll cue sits under the headline: first under the opening line, then where the buttons will appear */
+  /* phones: the scroll cue holds one spot that sits under both the opening line and the second headline + sentence,
+     so it stays still while the text changes around it (client request) */
   var cue = hero.querySelector('.sw-scrub__scrollwrap'), firstLine = hero.querySelector('.sw-scrub__panel .sw-scrub__line');
-  var ctaPanel = hero.querySelector('.sw-scrub__panel--cta'), btnRow = hero.querySelector('.sw-scrub__btns');
+  var ctaPanel = hero.querySelector('.sw-scrub__panel--cta'), sub = hero.querySelector('.sw-scrub__sub');
   var phone = window.matchMedia('(max-width: 640px)');
-  function placeCue(t) {
-    if (!cue || !firstLine || !ctaPanel || !btnRow) return;
+  function placeCue() {
+    if (!cue || !firstLine || !ctaPanel || !sub) return;
     if (!phone.matches) { cue.style.top = ''; return; }
-    var y1 = firstLine.offsetTop + firstLine.offsetHeight + 40;
-    var y2 = ctaPanel.offsetTop + btnRow.offsetTop;
-    var A = parseFloat(firstLine.parentNode.getAttribute('data-out')), B = parseFloat(ctaPanel.getAttribute('data-in'));
-    var k = Math.min(1, Math.max(0, (t - A) / (B - A)));
-    k = k * k * (3 - 2 * k);
-    cue.style.top = (y1 * (1 - k) + y2 * k).toFixed(1) + 'px';
+    var y1 = firstLine.parentNode.offsetTop + firstLine.offsetTop + firstLine.offsetHeight + 32;
+    var y2 = ctaPanel.offsetTop + sub.offsetTop + sub.offsetHeight + 32;
+    cue.style.top = Math.round(Math.max(y1, y2)) + 'px';
   }
   /* the changing heading's box blends between the two headings' heights, so the text below stays centred */
   var swap = hero.querySelector('.sw-scrub__swap'), swapItems = swap ? [].slice.call(swap.children) : [];
